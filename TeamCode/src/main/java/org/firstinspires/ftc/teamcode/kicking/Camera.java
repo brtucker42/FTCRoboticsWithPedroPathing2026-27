@@ -4,6 +4,7 @@ import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 
 // This class still needs to be developed .
@@ -22,7 +23,14 @@ public class Camera {
     }
 
     public boolean seeBarcode() {
-        return true;
+        LLResult result = limelight.getLatestResult();
+        boolean seeBarcode = false;
+        if (result != null) {
+            if (result.isValid()) {
+                seeBarcode = true;
+            }
+        }
+        return seeBarcode;
     }
 
     public double getXOffset() {
@@ -51,5 +59,10 @@ public class Camera {
 
     public void setTarget(int target) {
         limelight.pipelineSwitch(target);
+    }
+
+    public void updateTelemetry(Telemetry telemetry) {
+        telemetry.addData("tx", getXOffset());
+        telemetry.addData("ty", getYOffset());
     }
 }
