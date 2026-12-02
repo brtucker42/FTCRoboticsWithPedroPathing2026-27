@@ -16,9 +16,6 @@ public class Camera {
     public Camera(HardwareMap hardwareMap) {
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
         limelight.pipelineSwitch(0);
-    }
-
-    public void init() {
         limelight.start();
     }
 

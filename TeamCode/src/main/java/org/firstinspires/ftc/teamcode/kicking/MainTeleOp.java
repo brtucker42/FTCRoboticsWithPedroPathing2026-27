@@ -28,7 +28,6 @@ public class MainTeleOp extends OpMode {
         shooter = new Shooter(hardwareMap);
         turret = new Turret(hardwareMap);
         camera = new Camera(hardwareMap);
-        camera.init();
     }
 
     @Override
