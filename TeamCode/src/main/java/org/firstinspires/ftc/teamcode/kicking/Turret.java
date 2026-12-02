@@ -62,14 +62,6 @@ public class Turret {
 
     }
 
-    public void updateTelemetry(Drivetrain drivetrain, Telemetry telemetry) {
-        double deg = Math.toDegrees(Math.atan2(drivetrain.follower.pose().y(), drivetrain.follower.pose().x()));
-
-        telemetry.addData("Angle determined from field x,y pos", deg);
-        telemetry.addData("Current turret position (angle)", turretPosition);
-        telemetry.addData("Turret target position (angle)", (((deg + 180) % 360) - Math.toDegrees(drivetrain.follower.pose().heading())));
-    }
-
     public void turretAutoAim(Drivetrain drivetrain, Telemetry telemetry) {
         double robotX = drivetrain.follower.pose().x();
         double robotY = drivetrain.follower.pose().y();
@@ -82,5 +74,13 @@ public class Turret {
         }
 
         moveToPosition((((deg + 180) % 360) - robotHeading));
+    }
+
+    public void updateTelemetry(Drivetrain drivetrain, Telemetry telemetry) {
+        double deg = Math.toDegrees(Math.atan2(drivetrain.follower.pose().y(), drivetrain.follower.pose().x()));
+
+        telemetry.addData("Angle determined from field x,y pos", deg);
+        telemetry.addData("Current turret position (angle)", turretPosition);
+        telemetry.addData("Turret target position (angle)", (((deg + 180) % 360) - Math.toDegrees(drivetrain.follower.pose().heading())));
     }
 }
