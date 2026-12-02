@@ -19,6 +19,9 @@ public class MainTeleOp extends OpMode {
     int redSco = 2;
     int redAud = 3;
 
+    //int x = 0;
+    // int result = x << 2;
+
 
     @Override
     public void init() {
