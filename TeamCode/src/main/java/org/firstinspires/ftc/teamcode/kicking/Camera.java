@@ -22,7 +22,14 @@ public class Camera {
     }
 
     public boolean seeBarcode() {
-        return true;
+        LLResult result = limelight.getLatestResult();
+        boolean seeBarcode = false;
+        if (result != null) {
+            if (result.isValid()) {
+                seeBarcode = true;
+            }
+        }
+        return seeBarcode;
     }
 
     public double getXOffset() {
