@@ -5,15 +5,17 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 public class TransferTest {
 
     DcMotor transferMotor;
     Servo transferServo;
-    boolean upPressed = false;
+    boolean rightBumperPressed = false;
+    boolean leftBumperPressed = false;
+    boolean trianglePressed = false;
     boolean motorRunning = false;
-    ElapsedTime transferTimer = new ElapsedTime();
+    boolean servoUp = false;
+    //ElapsedTime transferTimer = new ElapsedTime();
 
 
 
@@ -29,33 +31,57 @@ public class TransferTest {
 
 
     public void transferManualControl(Gamepad gamepad1) {
-        if (gamepad1.dpad_up) {
-            if (!upPressed) {
-                if (!motorRunning) {
-                    transferServo.setPosition(0.5);
-                    transferTimer.reset();
-                    motorRunning = true;
-                }
-                else {
-                    motorRunning = false;
-                    transferMotor.setPower(0);
-                    transferServo.setPosition(0);
-                }
+        if (gamepad1.right_bumper) {
+            if (!rightBumperPressed) {
+                //transferServo.setPosition(0.5);
+                //transferTimer.reset();
+                transferMotor.setPower(0.3);
+                motorRunning = true;
+
 
             }
-            upPressed = true;
+            rightBumperPressed = true;
         }
         else {
-            upPressed = false;
+            rightBumperPressed = false;
         }
-        runTransferMotor();
+
+        if (gamepad1.left_bumper) {
+            if (!leftBumperPressed) {
+                transferMotor.setPower(0);
+                motorRunning = false;
+
+
+            }
+            leftBumperPressed = true;
+        }
+        else {
+            leftBumperPressed = false;
+        }
+
+        if (gamepad1.triangleWasPressed()) {
+            if (!trianglePressed) {
+                if (!servoUp) {
+                    transferServo.setPosition(90);
+                    servoUp = true;
+                } else {
+                    transferServo.setPosition(0);
+                    servoUp = false;
+                }
+                trianglePressed = true;
+            } else {
+                trianglePressed = false;
+            }
+        }
+        //runTransferMotor();
     }
 
-    public void runTransferMotor() {
+
+    /* public void runTransferMotor() {
         if (motorRunning && transferTimer.milliseconds() > 1000) {
             transferMotor.setPower(0.5);
         }
-    }
+    } */
 
 
 
