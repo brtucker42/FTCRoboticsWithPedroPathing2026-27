@@ -68,7 +68,7 @@ public class Turret {
 
     public void moveRelative(double relative_deg) {
         if (!turretMotor.isBusy()) {
-            turretPosition += relative_deg;
+            turretPosition -= relative_deg;
             if (turretPosition > 360) {
                 turretPosition = turretPosition % 360;
             }
@@ -93,8 +93,11 @@ public class Turret {
             }
 
             moveToPosition((((deg + 180) % 360) - robotHeading));
+
+            telemetry.addLine("Camera: I SEE THE APRILTAG! :D");
         } else {
             moveRelative(camera.getXOffset());
+            telemetry.addLine("Camera: I DON'T SEE THE APRILTAG! :(");
         }
     }
 
@@ -103,7 +106,8 @@ public class Turret {
 
         telemetry.addData("Angle determined from field x,y pos", deg);
         telemetry.addData("Current turret position (angle)", turretPosition);
-        telemetry.addData("Turret target position (angle)", (((deg + 180) % 360) - Math.toDegrees(drivetrain.follower.pose().heading())));
+        telemetry.addData("Turret target position from odometry (angle)", (((deg + 180) % 360) - Math.toDegrees(drivetrain.follower.pose().heading())));
+        telemetry.addData("Turret Target Position from camera", (turretPosition + camera.getXOffset()));
 
         camera.updateTelemetry(telemetry);
     }
