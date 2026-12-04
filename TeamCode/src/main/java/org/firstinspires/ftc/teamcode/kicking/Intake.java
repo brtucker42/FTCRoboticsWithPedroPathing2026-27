@@ -18,11 +18,11 @@ public class Intake {
     }
 
     public void intake(Gamepad gamepad1) {
-        if (gamepad1.right_bumper) {
+        if (gamepad1.right_trigger_pressed) {
             intakeMotor.setDirection (DcMotorSimple.Direction.FORWARD);
             intakeMotor.setPower(power);
         }
-        else if (gamepad1.left_bumper) {
+        else if (gamepad1.left_trigger_pressed) {
             intakeMotor.setDirection (DcMotorSimple.Direction.REVERSE);
             intakeMotor.setPower(power);
         }
