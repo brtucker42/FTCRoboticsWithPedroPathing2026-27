@@ -11,16 +11,12 @@ public class MainTeleOp extends OpMode {
     Transfer transfer;
     Shooter shooter;
     Turret turret;
-    Camera camera;
 
 
     int blueSco = 0;
     int blueAud = 1;
     int redSco = 2;
     int redAud = 3;
-
-    //int x = 0;
-    // int result = x << 2;
 
 
     @Override
@@ -30,7 +26,6 @@ public class MainTeleOp extends OpMode {
         transfer = new Transfer(hardwareMap);
         shooter = new Shooter(hardwareMap);
         turret = new Turret(hardwareMap);
-        camera = new Camera(hardwareMap);
     }
 
     @Override
@@ -45,7 +40,6 @@ public class MainTeleOp extends OpMode {
         turret.updateTelemetry(drivetrain, telemetry);
         drivetrain.updateTelemetry(telemetry);
         shooter.updateTelemetry(telemetry);
-        camera.updateTelemetry(telemetry);
         telemetry.update();
     }
 }

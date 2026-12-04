@@ -10,6 +10,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class Turret {
+
+    Camera camera;
     DcMotorEx turretMotor;
     double ticksPerRev = 3.468;
 
@@ -45,6 +47,8 @@ public class Turret {
         turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         turretMotor.setPower(0.5);
 
+        camera = new Camera(hardwareMap);
+
     }
 
     public void moveToPosition(double position_deg) {
@@ -62,18 +66,36 @@ public class Turret {
 
     }
 
-    public void turretAutoAim(Drivetrain drivetrain, Telemetry telemetry) {
-        double robotX = drivetrain.follower.pose().x();
-        double robotY = drivetrain.follower.pose().y();
-        double robotHeading = Math.toDegrees(drivetrain.follower.pose().heading());
-
-        double rad = Math.atan2(robotY, robotX);
-        double deg = Math.toDegrees(rad);
-        if (deg < 0) {
-            deg += 360;
+    public void moveRelative(double relative_deg) {
+        if (!turretMotor.isBusy()) {
+            turretPosition += relative_deg;
+            if (turretPosition > 360) {
+                turretPosition = turretPosition % 360;
+            }
+            if (turretPosition < 0) {
+                turretPosition += 360;
+            }
+            motorPosition = turretPosition * conversionFactor;
+            turretMotor.setTargetPosition((int) (motorPosition));
         }
+    }
 
-        moveToPosition((((deg + 180) % 360) - robotHeading));
+    public void turretAutoAim(Drivetrain drivetrain, Telemetry telemetry) {
+        if (!camera.seeBarcode()) {
+            double robotX = drivetrain.follower.pose().x();
+            double robotY = drivetrain.follower.pose().y();
+            double robotHeading = Math.toDegrees(drivetrain.follower.pose().heading());
+
+            double rad = Math.atan2(robotY, robotX);
+            double deg = Math.toDegrees(rad);
+            if (deg < 0) {
+                deg += 360;
+            }
+
+            moveToPosition((((deg + 180) % 360) - robotHeading));
+        } else {
+            moveRelative(camera.getXOffset());
+        }
     }
 
     public void updateTelemetry(Drivetrain drivetrain, Telemetry telemetry) {
@@ -82,5 +104,7 @@ public class Turret {
         telemetry.addData("Angle determined from field x,y pos", deg);
         telemetry.addData("Current turret position (angle)", turretPosition);
         telemetry.addData("Turret target position (angle)", (((deg + 180) % 360) - Math.toDegrees(drivetrain.follower.pose().heading())));
+
+        camera.updateTelemetry(telemetry);
     }
 }
