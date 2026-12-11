@@ -21,6 +21,11 @@ public class Drivetrain {
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose startPose = poseFactory.of(24, 24, 0);
 
+    public void start(){
+        follower.setPose(OpModeStorage.autonomousEndPose);
+        follower.update();
+    }
+
     public Drivetrain(HardwareMap hardwareMap) {
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
