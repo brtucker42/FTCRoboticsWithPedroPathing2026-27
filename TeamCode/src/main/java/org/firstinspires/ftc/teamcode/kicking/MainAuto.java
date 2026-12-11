@@ -1,13 +1,17 @@
 package org.firstinspires.ftc.teamcode.kicking;
 
+import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import androidx.annotation.NonNull;
+
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous
 public class MainAuto extends OpMode {
 
     Path1 path1;
+    Drivetrain drivetrain;
     Intake intake;
     Transfer transfer;
     Shooter shooter;
@@ -23,7 +27,14 @@ public class MainAuto extends OpMode {
     public void init() {
         telemetry.addLine("Press X for blue team or B for red team.");
         telemetry.update();
+        drivetrain = new Drivetrain(hardwareMap);
+        path1 = new Path1();
+        intake = new Intake(hardwareMap);
+        transfer = new Transfer(hardwareMap);
+        shooter = new Shooter(hardwareMap);
+        turret = new Turret(hardwareMap);
     }
+
 
     @Override
     public void init_loop() {
