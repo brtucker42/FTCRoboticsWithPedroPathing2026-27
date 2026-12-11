@@ -24,7 +24,7 @@ public class Transfer {
             transferMotor.setDirection (DcMotorSimple.Direction.FORWARD);
             transferMotor.setPower(power);
         }
-        else if (gamepad1.left_trigger_pressed) {
+        else if (gamepad1.left_bumper) {
             transferMotor.setDirection (DcMotorSimple.Direction.REVERSE);
             transferMotor.setPower(power);
         }

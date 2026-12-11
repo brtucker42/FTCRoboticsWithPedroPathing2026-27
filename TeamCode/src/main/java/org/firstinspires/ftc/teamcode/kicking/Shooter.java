@@ -12,7 +12,7 @@ import com.qualcomm.robotcore.util.Range;
 
 public class Shooter {
     DcMotorEx flywheelMotor;
-    Servo hoodServo;
+    //Servo hoodServo;
     double hoodPosition;
     double hoodTargetPosition;
 
@@ -33,8 +33,8 @@ public class Shooter {
         flywheelMotor.setDirection(DcMotorSimple.Direction.FORWARD);
         flywheelMotor.setPower(0);
 
-        hoodServo = hardwareMap.get(Servo.class, "hoodServo");
-        hoodServo.setPosition(0);
+        //hoodServo = hardwareMap.get(Servo.class, "hoodServo");
+        //hoodServo.setPosition(0);
         hoodTargetPosition = 0;
     }
 
@@ -84,7 +84,7 @@ public class Shooter {
         }
 
         hoodTargetPosition = Range.clip(hoodTargetPosition, 0.0, 1.0);
-        hoodServo.setPosition(hoodTargetPosition);
+        // hoodServo.setPosition(hoodTargetPosition);
 
         dpadUpWasPressed = dpadUpPressed;
         dpadDownWasPressed = dpadDownPressed;
