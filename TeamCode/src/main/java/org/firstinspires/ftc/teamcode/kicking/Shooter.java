@@ -8,12 +8,17 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import com.qualcomm.robotcore.util.Range;
 
 public class Shooter {
     DcMotorEx flywheelMotor;
     Servo hoodServo;
     double hoodPosition;
     double hoodTargetPosition;
+
+    private boolean dpadUpWasPressed = false;
+    private boolean dpadDownWasPressed = false;
+
 
     boolean flywheelOn = false;
     public double TargetVelocity = 1400;
@@ -35,17 +40,19 @@ public class Shooter {
 
     public void manualFlywheel(Gamepad gamepad1) {
 
-        // Set variables
         if (gamepad1.aWasPressed()) {
-            flywheelOn = true;
+            if (!flywheelMotor.isBusy()) {
+                flywheelOn = true;
+            } else if (flywheelMotor.isBusy()) {
+                flywheelOn = false;
+            }
         }
-
 
         if (gamepad1.bWasPressed()) {
             TargetVelocity += 100;
         }
 
-        if (gamepad1.x) {
+        if (gamepad1.xWasPressed()) {
             TargetVelocity = Math.max(0, TargetVelocity -100);
         }
 
@@ -53,10 +60,9 @@ public class Shooter {
         // Set motor
         if (flywheelOn){
             flywheelMotor.setVelocity(TargetVelocity);
-            // flywheelMotor.setPower(0.5);
         }
         else {
-            flywheelMotor.setPower(0);
+            flywheelMotor.setVelocity(0);
         }
 
         flywheelVelocity = flywheelMotor.getVelocity();
@@ -68,15 +74,22 @@ public class Shooter {
     }
 
     public void manualHood(Gamepad gamepad1) {
-        hoodPosition = hoodServo.getPosition();
+        boolean dpadUpPressed = gamepad1.dpad_up;
+        boolean dpadDownPressed = gamepad1.dpad_down;
 
-        if (gamepad1.dpad_down) {                       // TBD: Fix so it works as dpad up/down was pressed, not constant
-            hoodTargetPosition -= 0.1;
-        } else if (gamepad1.dpad_up) {
+        if (dpadUpPressed && !dpadUpWasPressed) {
             hoodTargetPosition += 0.1;
+        } else if (dpadDownPressed && !dpadDownWasPressed) {
+            hoodTargetPosition -= 0.1;
         }
+
+        hoodTargetPosition = Range.clip(hoodTargetPosition, 0.0, 1.0);
         hoodServo.setPosition(hoodTargetPosition);
+
+        dpadUpWasPressed = dpadUpPressed;
+        dpadDownWasPressed = dpadDownPressed;
     }
+
 
     public void autoHood() {
 
