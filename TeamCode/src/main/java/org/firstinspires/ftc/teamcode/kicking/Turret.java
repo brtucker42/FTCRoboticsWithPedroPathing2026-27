@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.kicking;
 
 import static java.lang.Math.atan;
 
+import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -80,11 +81,11 @@ public class Turret {
         }
     }
 
-    public void turretAutoAim(Drivetrain drivetrain, Telemetry telemetry) {
+    public void turretAutoAim(Follower follower, Telemetry telemetry) {
         if (!camera.seeBarcode()) {
-            double robotX = drivetrain.follower.pose().x();
-            double robotY = drivetrain.follower.pose().y();
-            double robotHeading = Math.toDegrees(drivetrain.follower.pose().heading());
+            double robotX = follower.pose().x();
+            double robotY = follower.pose().y();
+            double robotHeading = Math.toDegrees(follower.pose().heading());
 
             double rad = Math.atan2(robotY, robotX);
             double deg = Math.toDegrees(rad);
@@ -101,12 +102,12 @@ public class Turret {
         }
     }
 
-    public void updateTelemetry(Drivetrain drivetrain, Telemetry telemetry) {
-        double deg = Math.toDegrees(Math.atan2(drivetrain.follower.pose().y(), drivetrain.follower.pose().x()));
+    public void updateTelemetry(Follower follower, Telemetry telemetry) {
+        double deg = Math.toDegrees(Math.atan2(follower.pose().y(), follower.pose().x()));
 
         telemetry.addData("Angle determined from field x,y pos", deg);
         telemetry.addData("Current turret position (angle)", turretPosition);
-        telemetry.addData("Turret target position from odometry (angle)", (((deg + 180) % 360) - Math.toDegrees(drivetrain.follower.pose().heading())));
+        telemetry.addData("Turret target position from odometry (angle)", (((deg + 180) % 360) - Math.toDegrees(follower.pose().heading())));
         telemetry.addData("Turret Target Position from camera", (turretPosition + camera.getXOffset()));
 
         camera.updateTelemetry(telemetry);
