@@ -11,7 +11,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class Shooter {
     DcMotorEx flywheelMotor;
-    // Servo hoodServo;
+    Servo hoodServo;
     double hoodPosition;
     double hoodTargetPosition;
 
@@ -28,8 +28,8 @@ public class Shooter {
         flywheelMotor.setDirection(DcMotorSimple.Direction.FORWARD);
         flywheelMotor.setPower(0);
 
-//        hoodServo = hardwareMap.get(Servo.class, "hoodServo");
-//        hoodServo.setPosition(0);
+        hoodServo = hardwareMap.get(Servo.class, "hoodServo");
+        hoodServo.setPosition(0);
         hoodTargetPosition = 0;
     }
 
@@ -68,14 +68,14 @@ public class Shooter {
     }
 
     public void manualHood(Gamepad gamepad1) {
-        // hoodPosition = hoodServo.getPosition();
+        hoodPosition = hoodServo.getPosition();
 
         if (gamepad1.dpad_down) {                       // TBD: Fix so it works as dpad up/down was pressed, not constant
             hoodTargetPosition -= 0.1;
         } else if (gamepad1.dpad_up) {
             hoodTargetPosition += 0.1;
         }
-        // hoodServo.setPosition(hoodTargetPosition);
+        hoodServo.setPosition(hoodTargetPosition);
     }
 
     public void autoHood() {
