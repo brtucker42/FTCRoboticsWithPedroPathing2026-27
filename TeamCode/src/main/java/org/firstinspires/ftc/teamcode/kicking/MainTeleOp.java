@@ -26,6 +26,23 @@ public class MainTeleOp extends OpMode {
         transfer = new Transfer(hardwareMap);
         shooter = new Shooter(hardwareMap);
         turret = new Turret(hardwareMap);
+        telemetry.addLine("Press X for blue team or B for red team.");
+        telemetry.update();
+    }
+
+    @Override
+    public void init_loop() {
+        super.init_loop();
+        if (gamepad1.x) {
+            TeamStorage.isItRedTeam = false;
+            telemetry.addLine("Blue selected.");
+            telemetry.update();
+        }
+        if (gamepad1.b) {
+            TeamStorage.isItRedTeam = true;
+            telemetry.addLine("Red selected.");
+            telemetry.update();
+        }
     }
 
     @Override
