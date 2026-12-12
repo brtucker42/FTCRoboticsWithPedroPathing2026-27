@@ -21,10 +21,11 @@ public class Turret {
 
     public double motorPosition = 0;
 
-    double p = 17.5;
-    double i = 0;
-    double d = 16;
-    double f = 0;
+    // p = 17.5, i = 0, d = 16, f = 0
+    double p = 11;
+    double i = 1;
+    double d = 0.015;
+    double f = 5;
 
     double centerAngle = 0;
 

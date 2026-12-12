@@ -53,7 +53,7 @@ public class MainTeleOp extends OpMode {
         shooter.manualFlywheel(gamepad1);
         shooter.manualHood(gamepad1);
         turret.turretAutoAim(drivetrain.follower, telemetry);
-
+        transfer.updateTelemetry(telemetry);
         turret.updateTelemetry(drivetrain.follower, telemetry);
         drivetrain.updateTelemetry(telemetry);
         shooter.updateTelemetry(telemetry);

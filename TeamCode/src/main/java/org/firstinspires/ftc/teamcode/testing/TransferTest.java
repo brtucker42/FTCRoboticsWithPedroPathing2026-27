@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 public class TransferTest {
 
@@ -15,7 +16,7 @@ public class TransferTest {
     boolean trianglePressed = false;
     boolean motorRunning = false;
     boolean servoUp = false;
-    //ElapsedTime transferTimer = new ElapsedTime();
+    ElapsedTime transferTimer = new ElapsedTime();
 
 
 
@@ -25,7 +26,8 @@ public class TransferTest {
         transferMotor.setDirection(DcMotorSimple.Direction.FORWARD);
         transferMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         transferMotor.setPower(0);
-        transferServo.setPosition(0);
+        transferServo.setDirection(Servo.Direction.FORWARD);
+        transferServo.setPosition(45);
 
     }
 
@@ -33,9 +35,8 @@ public class TransferTest {
     public void transferManualControl(Gamepad gamepad1) {
         if (gamepad1.right_bumper) {
             if (!rightBumperPressed) {
-                //transferServo.setPosition(0.5);
-                //transferTimer.reset();
-                transferMotor.setPower(0.3);
+                transferTimer.reset();
+                transferServo.setPosition(0);
                 motorRunning = true;
 
 
@@ -48,7 +49,8 @@ public class TransferTest {
 
         if (gamepad1.left_bumper) {
             if (!leftBumperPressed) {
-                transferMotor.setPower(0);
+                transferTimer.reset();
+                transferServo.setPosition(45);
                 motorRunning = false;
 
 
@@ -73,15 +75,18 @@ public class TransferTest {
                 trianglePressed = false;
             }
         }
-        //runTransferMotor();
+        runTransferMotor();
     }
 
 
-    /* public void runTransferMotor() {
-        if (motorRunning && transferTimer.milliseconds() > 1000) {
-            transferMotor.setPower(0.5);
+    public void runTransferMotor() {
+        if (motorRunning && transferTimer.milliseconds() > 499) {
+            transferMotor.setPower(0.3);
         }
-    } */
+        if (!motorRunning && transferTimer.milliseconds() > 499) {
+            transferMotor.setPower(0.3);
+        }
+    }
 
 
 

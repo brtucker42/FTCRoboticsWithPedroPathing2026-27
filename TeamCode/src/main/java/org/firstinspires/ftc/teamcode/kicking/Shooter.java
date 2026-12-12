@@ -21,7 +21,7 @@ public class Shooter {
 
 
     boolean flywheelOn = false;
-    public double TargetVelocity = 1400;
+    public double TargetVelocity = 2000;
 
     public double range = 25;
     public double flywheelVelocity;
@@ -29,9 +29,9 @@ public class Shooter {
     public Shooter(HardwareMap hardwareMap) {
         flywheelMotor = hardwareMap.get(DcMotorEx.class,"flywheelMotor");
         flywheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        flywheelMotor.setVelocityPIDFCoefficients(10,0,0,12);
-        flywheelMotor.setDirection(DcMotorSimple.Direction.FORWARD);
-        flywheelMotor.setPower(0);
+        flywheelMotor.setVelocityPIDFCoefficients(10,0,0,18);
+        flywheelMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+       // flywheelMotor.setPower(0);
 
         //hoodServo = hardwareMap.get(Servo.class, "hoodServo");
         //hoodServo.setPosition(0);
@@ -41,11 +41,7 @@ public class Shooter {
     public void manualFlywheel(Gamepad gamepad1) {
 
         if (gamepad1.aWasPressed()) {
-            if (!flywheelMotor.isBusy()) {
-                flywheelOn = true;
-            } else if (flywheelMotor.isBusy()) {
-                flywheelOn = false;
-            }
+            flywheelOn= !flywheelOn;
         }
 
         if (gamepad1.bWasPressed()) {
@@ -84,7 +80,7 @@ public class Shooter {
         }
 
         hoodTargetPosition = Range.clip(hoodTargetPosition, 0.0, 1.0);
-        // hoodServo.setPosition(hoodTargetPosition);
+        //hoodServo.setPosition(hoodTargetPosition);
 
         dpadUpWasPressed = dpadUpPressed;
         dpadDownWasPressed = dpadDownPressed;
@@ -96,7 +92,7 @@ public class Shooter {
     }
 
     public void updateTelemetry(Telemetry telemetry) {
-        telemetry.addData("Flywheel velocity: ", flywheelVelocity);
+        telemetry.addData("Flywheel velocity: ", flywheelMotor.getVelocity());
         telemetry.addData("Flywheel target velocity: ", TargetVelocity);
         telemetry.addData("Range: ", range);
     }

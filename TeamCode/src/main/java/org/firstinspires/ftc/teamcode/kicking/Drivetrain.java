@@ -19,7 +19,7 @@ public class Drivetrain {
 
     public Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose startPose = poseFactory.of(24, 24, 0);
+    private final Pose startPose = poseFactory.of(12, 60, 0);
 
     public void start(){
         follower.setPose(OpModeStorage.autonomousEndPose);
