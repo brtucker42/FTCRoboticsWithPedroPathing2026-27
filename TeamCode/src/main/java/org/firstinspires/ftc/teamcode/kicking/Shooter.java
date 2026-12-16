@@ -41,7 +41,7 @@ public class Shooter {
     public void manualFlywheel(Gamepad gamepad1) {
 
         if (gamepad1.aWasPressed()) {
-            flywheelOn= !flywheelOn;
+            flywheelOn = !flywheelOn;
         }
 
         if (gamepad1.bWasPressed()) {
@@ -54,7 +54,7 @@ public class Shooter {
 
 
         // Set motor
-        if (flywheelOn){
+        if (flywheelOn) {
             flywheelMotor.setVelocity(TargetVelocity);
         }
         else {

@@ -10,7 +10,6 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 @Autonomous
 public class MainAuto extends OpMode {
 
-    //private Follower follower;
     EzPath1 path1;
     Drivetrain drivetrain;
     Intake intake;
@@ -27,7 +26,6 @@ public class MainAuto extends OpMode {
     @Override
     public void init() {
         telemetry.addLine("Press X for blue team or B for red team.");
-        //follower = new Follower(hardwareMap);
         telemetry.update();
         drivetrain = new Drivetrain(hardwareMap);
         path1 = new EzPath1();
@@ -35,6 +33,9 @@ public class MainAuto extends OpMode {
         transfer = new Transfer(hardwareMap);
         shooter = new Shooter(hardwareMap);
         turret = new Turret(hardwareMap);
+
+        drivetrain.follower.setPose(path1.start);
+        drivetrain.follower.update();
     }
 
 
