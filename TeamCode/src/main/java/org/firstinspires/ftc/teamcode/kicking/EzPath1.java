@@ -11,8 +11,8 @@ public class EzPath1 {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(9.9047, 131.8615, -90);
-    private final Pose path1 = poseFactory.of(9.9047, 103.1047, -90);
+    public final Pose start = poseFactory.of(9.9047, 131.8615, -90);
+    public final Pose path1 = poseFactory.of(9.9047, 103.1047, -90);
 
     public Path path1() {
         return Paths.line(start, path1).linear(start, path1);
