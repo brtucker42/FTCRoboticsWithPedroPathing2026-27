@@ -22,14 +22,15 @@ public class Turret {
     public double motorPosition = 0;
 
     // p = 17.5, i = 0, d = 16, f = 0
-    double p = 11;
-    double i = 1;
-    double d = 0.015;
-    double f = 5;
+    double p = 7.5;
+    double i = 0;
+    double d = 13;
+    double f = 0;
 
+    double turretVelocity = 1000;
     double centerAngle = 0;
 
-    int turretTolerance = 5;
+    int turretTolerance = 1;
 
     public double turretPosition = 0.0;
 
@@ -44,42 +45,42 @@ public class Turret {
         //turretMotor.setVelocity(1, AngleUnit.DEGREES);
         turretMotor.setTargetPositionTolerance(turretTolerance);
         turretMotor.setDirection(DcMotorSimple.Direction.FORWARD);
-        turretMotor.setTargetPosition(0);
-        turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        //turretMotor.setTargetPosition(0);
+        //turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        turretMotor.setPower(0.5);
+        //turretMotor.setPower(0.5);
 
         camera = new Camera(hardwareMap);
 
     }
 
     public void moveToPosition(double position_deg) {
-        if (!turretMotor.isBusy()) {
-            turretPosition = position_deg;
-            if (turretPosition > 360) {
-                turretPosition = turretPosition % 360;
-            }
-            if (turretPosition < 0) {
-                turretPosition += 360;
-            }
-            motorPosition = turretPosition * conversionFactor;
-            turretMotor.setTargetPosition((int) (motorPosition));
+        turretPosition = position_deg;
+        if (turretPosition > 360) {
+            turretPosition = turretPosition % 360;
         }
+        if (turretPosition < 0) {
+            turretPosition += 360;
+        }
+        motorPosition = turretPosition * conversionFactor;
+        turretMotor.setTargetPosition((int) (motorPosition));
+        turretMotor.setVelocity(turretVelocity);
+
 
     }
 
     public void moveRelative(double relative_deg) {
-        if (!turretMotor.isBusy()) {
-            turretPosition -= relative_deg;
-            if (turretPosition > 360) {
-                turretPosition = turretPosition % 360;
-            }
-            if (turretPosition < 0) {
-                turretPosition += 360;
-            }
-            motorPosition = turretPosition * conversionFactor;
-            turretMotor.setTargetPosition((int) (motorPosition));
+        turretPosition -= relative_deg;
+        if (turretPosition > 360) {
+            turretPosition = turretPosition % 360;
         }
+        if (turretPosition < 0) {
+            turretPosition += 360;
+        }
+        motorPosition = turretPosition * conversionFactor;
+        turretMotor.setTargetPosition((int) (motorPosition));
+        turretMotor.setVelocity(turretVelocity);
+
     }
 
     public void turretAutoAim(Follower follower, Telemetry telemetry) {

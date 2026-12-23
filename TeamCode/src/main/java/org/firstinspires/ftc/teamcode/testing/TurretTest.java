@@ -19,6 +19,7 @@ public class TurretTest {
     boolean leftBumperPressed = false;
     boolean rightBumperPressed = false;
     double ticksPerRev = 3.468;
+    double turretVelocity = 1000;
 
     // 99 = teeth in big gear. 22 = teeth in little gear.
     double conversionFactor = (99.0/22.0)/ticksPerRev;
@@ -27,10 +28,10 @@ public class TurretTest {
 
 
     double letter = 0;
-    double p = 17.5;
+    double p = 7.5;
     double i = 0;
     // p = 11, i = 1, d = 0.015, f = 5
-    double d = 16;
+    double d = 13;
     double f = 0;
 
 
@@ -44,12 +45,12 @@ public class TurretTest {
         turretMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         turretMotor.setVelocityPIDFCoefficients(p,i,d,f);
         //turretMotor.setVelocity(1, AngleUnit.DEGREES);
-        turretMotor.setTargetPositionTolerance(5);
+        turretMotor.setTargetPositionTolerance(1);
         turretMotor.setDirection(DcMotorSimple.Direction.FORWARD);
-        turretMotor.setTargetPosition(0);
-        turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        //turretMotor.setTargetPosition(0);
+        //turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        turretMotor.setPower(0.5);
+        //turretMotor.setPower(0);
     }
 
     public void updateTelemetry(Telemetry telemetry) {
@@ -68,7 +69,7 @@ public class TurretTest {
         telemetry.addData("Current F ", f);
     }
 
-    public void turretManualControl(Gamepad gamepad1) {
+    /*public void turretManualControl(Gamepad gamepad1) {
         if (gamepad1.dpad_left) {
             if (!leftPressed) {
                 turretPosition -= turretIncrement;
@@ -94,7 +95,7 @@ public class TurretTest {
         }
         motorPosition = turretPosition * conversionFactor;
         turretMotor.setTargetPosition((int) (motorPosition));
-    }
+    } */
 
     public void turretManualSetPose (Gamepad gamepad1) {
         if (gamepad1.triangleWasPressed()) {
@@ -113,11 +114,11 @@ public class TurretTest {
 
 
     public void moveToPosition(int position_deg) {
-        if (!turretMotor.isBusy()) {
-            turretPosition = position_deg;
-            motorPosition = position_deg * conversionFactor;
-            turretMotor.setTargetPosition((int) (motorPosition));
-        }
+        turretPosition = position_deg;
+        motorPosition = position_deg * conversionFactor;
+        turretMotor.setTargetPosition((int) (motorPosition));
+        turretMotor.setVelocity(turretVelocity);
+
     }
 
     public void tuneP(Gamepad gamepad1) {
@@ -143,7 +144,33 @@ public class TurretTest {
         else {
             downPressed = false;
         }
+        if (gamepad1.dpad_left) {
+            if (!leftPressed) {
+                p -= 0.1;
+                turretMotor.setVelocityPIDFCoefficients(p,i,d, f);
+            }
+            leftPressed = true;
+
+        }
+        else {
+            leftPressed = false;
+        }
+        if (gamepad1.dpad_right) {
+            if (!rightPressed) {
+                p += 0.1;
+                turretMotor.setVelocityPIDFCoefficients(p,i,d, f);
+            }
+            rightPressed = true;
+
+        }
+        else {
+            rightPressed = false;
+        }
 
 
     }
+
+
+
+
 }
