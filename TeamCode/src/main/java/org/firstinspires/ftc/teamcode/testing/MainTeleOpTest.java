@@ -36,7 +36,7 @@ public class MainTeleOpTest extends OpMode {
         // shooter.manualFlywheel(gamepad1);
         // shooter.manualHood(gamepad1);
         turretTest.turretManualSetPose(gamepad1);
-        turretTest.turretManualControl(gamepad1);
+        //turretTest.turretManualControl(gamepad1);
         turretTest.tuneP(gamepad1);
         //turretAutoTest.turretAutoAim(drivetrainTest, telemetry);
         // camera.getCameraInfo();
