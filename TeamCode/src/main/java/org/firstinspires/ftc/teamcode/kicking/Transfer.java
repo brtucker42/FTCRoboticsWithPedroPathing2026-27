@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PwmControl;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -31,55 +32,45 @@ public class Transfer {
         transferMotor.setDirection(DcMotorSimple.Direction.FORWARD);
         transferMotor.setPower(0);
         gateServo = hardwareMap.get(ServoImplEx.class, "gateServo");
-        gateServo.setDirection(ServoImplEx.Direction.FORWARD);
+        gateServo.setDirection(ServoImplEx.Direction.REVERSE);
         gateServo.setPwmRange(new PwmControl.PwmRange(500,2500));
-        gateServo.setPosition(0.54);//change this based on what actually works  (54/300) = 0.18
+        gateServo.setPosition(0);//change this based on what actually works  (54/300) = 0.18
 
     }
 
     public void manualTransfer(Gamepad gamepad1) {
         if (gamepad1.right_bumper) {
-            transferTimer.reset();
-            gateServo.setPosition(0);
-            transferForward = true;
-            transferOff = false;
             transferMotor.setDirection (DcMotorSimple.Direction.FORWARD);
             transferMotor.setPower(power);
         }
         else if (gamepad1.left_bumper) {
-            transferForward = false;
-            transferOff = false;
             transferMotor.setDirection (DcMotorSimple.Direction.REVERSE);
             transferMotor.setPower(power);
         }
         else {
-            transferOff = true;
-            transferForward = false;
-            gateServo.setPosition(0.54);
-            transferTimer.reset();
             transferMotor.setPower(0);
         }
 
         if (gamepad1.yWasPressed()) {
-            if (gateServo.getPosition() < 0.1) {
+            if (gateServo.getPosition() < 0.05) {
+                gateServo.setPosition(0.2);
+            } else if (gateServo.getPosition() > 0.05) {
                 gateServo.setPosition(0);
-            } else if (gateServo.getPosition() > 0.1) {
-                gateServo.setPosition(0.54);
             }
         }
     }
 
-    public  void runTransfer() {
-
-        if (transferTimer.milliseconds() > 499 && transferForward) {
-            transferMotor.setDirection (DcMotorSimple.Direction.FORWARD);
-            transferMotor.setPower(power);
-        }
-        if (transferTimer.milliseconds() > 499 && transferOff) {
-            transferMotor.setPower(0);
-        }
-
-    }
+//    public  void runTransfer() {
+//
+//        if (transferTimer.milliseconds() > 499 && transferForward) {
+//            transferMotor.setDirection (DcMotorSimple.Direction.FORWARD);
+//            transferMotor.setPower(power);
+//        }
+//        if (transferTimer.milliseconds() > 499 && transferOff) {
+//            transferMotor.setPower(0);
+//        }
+//
+//    }
 
 
     //public void updateTelemetry(Telemetry telemetry) {
