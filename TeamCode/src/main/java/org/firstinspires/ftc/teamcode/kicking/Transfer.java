@@ -21,10 +21,10 @@ public class Transfer {
 
     boolean yPressed  = false;
 
-    //boolean transferForward = false;
-    //boolean transferOff = true;
+    boolean transferForward = false;
+    boolean transferOff = true;
     double power = 1;
-    //ElapsedTime transferTimer = new ElapsedTime();
+    ElapsedTime transferTimer = new ElapsedTime();
     
     public Transfer(HardwareMap hardwareMap){
         transferMotor = hardwareMap.dcMotor.get("transferMotor");
@@ -33,58 +33,43 @@ public class Transfer {
         gateServo = hardwareMap.get(ServoImplEx.class, "gateServo");
         gateServo.setDirection(ServoImplEx.Direction.FORWARD);
         gateServo.setPwmRange(new PwmControl.PwmRange(500,2500));
-        gateServo.setPosition(0.45);//change this based on what actually works  (54/300) = 0.18
+        gateServo.setPosition(0.54);//change this based on what actually works  (54/300) = 0.18
 
     }
 
     public void manualTransfer(Gamepad gamepad1) {
         if (gamepad1.right_bumper) {
-            /*transferTimer.reset();
+            transferTimer.reset();
             gateServo.setPosition(0);
             transferForward = true;
-            transferOff = false;*/
+            transferOff = false;
             transferMotor.setDirection (DcMotorSimple.Direction.FORWARD);
             transferMotor.setPower(power);
         }
         else if (gamepad1.left_bumper) {
-            //transferForward = false;
-            //transferOff = false;
+            transferForward = false;
+            transferOff = false;
             transferMotor.setDirection (DcMotorSimple.Direction.REVERSE);
             transferMotor.setPower(power);
         }
         else {
-            /*transferOff = true;
+            transferOff = true;
             transferForward = false;
-            gateServo.setPosition(45);
-            transferTimer.reset(); */
+            gateServo.setPosition(0.54);
+            transferTimer.reset();
             transferMotor.setPower(0);
         }
 
         if (gamepad1.yWasPressed()) {
-            if (!yPressed) {
-                if (gateServo.getPosition() < 0.1) {
-                    gateServo.setPosition(.45);
-
-                } else if (gateServo.getPosition() > 0.1) {
-                    gateServo.setPosition(0);
-                }
-
-            }
-            yPressed = true;
-
-        } else {
-            yPressed = false;
-        }
-        /*if (gamepad1.yWasPressed()) {
             if (gateServo.getPosition() < 0.1) {
                 gateServo.setPosition(0);
             } else if (gateServo.getPosition() > 0.1) {
-                gateServo.setPosition(45);
+                gateServo.setPosition(0.54);
             }
-        }*/
+        }
     }
 
-    /*public  void runTransfer() {
+    public  void runTransfer() {
 
         if (transferTimer.milliseconds() > 499 && transferForward) {
             transferMotor.setDirection (DcMotorSimple.Direction.FORWARD);
@@ -94,7 +79,7 @@ public class Transfer {
             transferMotor.setPower(0);
         }
 
-    } */
+    }
 
 
     //public void updateTelemetry(Telemetry telemetry) {

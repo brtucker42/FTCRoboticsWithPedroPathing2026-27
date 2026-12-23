@@ -1,11 +1,15 @@
 package org.firstinspires.ftc.teamcode.kicking;
 
+import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp
 public class MainTeleOp extends OpMode {
 
+    Follower follower;
     Drivetrain drivetrain;
     Intake intake;
     Transfer transfer;
@@ -21,11 +25,14 @@ public class MainTeleOp extends OpMode {
 
     @Override
     public void init() {
-        drivetrain = new Drivetrain(hardwareMap);
+        follower = Constants.create(hardwareMap);
+
+        drivetrain = new Drivetrain(follower);
         intake = new Intake(hardwareMap);
         transfer = new Transfer(hardwareMap);
         shooter = new Shooter(hardwareMap);
         turret = new Turret(hardwareMap);
+
         telemetry.addLine("Press X for blue team or B for red team.");
         telemetry.update();
     }
@@ -46,15 +53,20 @@ public class MainTeleOp extends OpMode {
     }
 
     @Override
+    public void start() {
+        drivetrain.applyAutoEndPose();
+    }
+
+    @Override
     public void loop() {
         drivetrain.manualDrive(gamepad1);
         intake.intake(gamepad1);
         transfer.manualTransfer(gamepad1);
         shooter.manualFlywheel(gamepad1);
         shooter.manualHood(gamepad1);
-        turret.turretAutoAim(drivetrain.follower, telemetry);
+        turret.turretAutoAim(follower, telemetry);
         transfer.updateTelemetry(telemetry);
-        turret.updateTelemetry(drivetrain.follower, telemetry);
+        turret.updateTelemetry(follower, telemetry);
         drivetrain.updateTelemetry(telemetry);
         shooter.updateTelemetry(telemetry);
         telemetry.update();
