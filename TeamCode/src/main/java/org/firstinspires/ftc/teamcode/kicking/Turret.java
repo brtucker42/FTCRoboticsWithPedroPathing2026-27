@@ -36,6 +36,7 @@ public class Turret {
 
     private static final double turretIncrement = 30.0;
 
+    //Working on getting turret to work well without using run to position. PIDF values might need to be tuned but check them out rn to see if theyre ok
     public Turret (HardwareMap hardwareMap) {
         turretMotor = hardwareMap.get(DcMotorEx.class,"turretMotor");
         turretMotor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
@@ -47,7 +48,7 @@ public class Turret {
         turretMotor.setDirection(DcMotorSimple.Direction.FORWARD);
         //turretMotor.setTargetPosition(0);
         //turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        //turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         //turretMotor.setPower(0.5);
 
         camera = new Camera(hardwareMap);
@@ -83,6 +84,8 @@ public class Turret {
 
     }
 
+
+    // Shouldn't the if not camera.seeBarcode and if amera .seeBarcode be swapped?
     public void turretAutoAim(Follower follower, Telemetry telemetry) {
         if (!camera.seeBarcode()) {
             double robotX = follower.pose().x();
