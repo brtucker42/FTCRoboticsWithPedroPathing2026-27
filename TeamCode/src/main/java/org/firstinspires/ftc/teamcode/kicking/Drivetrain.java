@@ -17,17 +17,12 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Drivetrain {
 
-    public Follower follower;
+    private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose startPose = poseFactory.of(12, 60, 0);
+    private final Pose startPose = poseFactory.of(60, 12, 0);
 
-    public void start(){
-        follower.setPose(OpModeStorage.autonomousEndPose);
-        follower.update();
-    }
-
-    public Drivetrain(HardwareMap hardwareMap) {
-        follower = Constants.create(hardwareMap);
+    public Drivetrain(Follower theFollower) {
+        follower = theFollower;
         follower.setPose(startPose);
     }
 
@@ -35,9 +30,16 @@ public class Drivetrain {
         follower.manual(
                 -gamepad1.left_stick_y,
                 -gamepad1.left_stick_x,
-                -gamepad1.right_stick_x
+                -gamepad1.right_stick_x * 0.5
         );
 
+        follower.update();
+    }
+
+    public void applyAutoEndPose(){
+        if (OpModeStorage.autonomousEndPose != null) {
+            follower.setPose(OpModeStorage.autonomousEndPose);
+        }
         follower.update();
     }
 
